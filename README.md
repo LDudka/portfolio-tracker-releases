@@ -38,7 +38,7 @@ Kroki 4–7 robisz tylko przy pierwszym uruchomieniu każdej nowej wersji.
 ### 3. Pierwsze uruchomienie
 
 1. Kliknij **Przejdź do ustawień**.
-2. Wypełnij tylko te usługi, z których korzystasz. Przy każdym polu jest podpowiedź, skąd wziąć wartość.
+2. Wypełnij tylko te usługi, z których korzystasz. Jak zdobyć każdą wartość, opisuje punkt 4 poniżej.
 3. Kliknij **Zapisz**, potem **Odśwież portfel**.
 
 **Bezpieczeństwo:**
@@ -46,7 +46,96 @@ Kroki 4–7 robisz tylko przy pierwszym uruchomieniu każdej nowej wersji.
 - **Nigdy** nie wpisuj nigdzie 12/24 słów z portfela (seed phrase). Aplikacja ich nie potrzebuje i nigdy o nie nie poprosi.
 - Klucze zapisują się w systemowym sejfie (Pęk kluczy na Macu, Menedżer poświadczeń na Windowsie).
 
-### 4. Aktualizacje
+### 4. Podłączanie kont
+
+Wszystko wpisujesz w aplikacji w zakładce **Ustawienia**. Każda usługa ma tam swoją kartę. Gdy skończysz, kliknij **Zapisz** na dole.
+
+Strony OKX, Interactive Brokers i Zerion czasem zmieniają wygląd. Jeśli przycisk nazywa się trochę inaczej niż tutaj, szukaj najbliższego odpowiednika.
+
+#### OKX (giełda kryptowalut)
+
+Potrzebujesz trzech rzeczy: **API Key**, **Secret Key** i **Passphrase**.
+
+1. Zaloguj się na OKX w przeglądarce na komputerze.
+   - Jeśli logujesz się na **my.okx.com**, Twoje konto jest unijne. Zapamiętaj to, przyda się w kroku 11.
+2. Kliknij ikonę profilu w prawym górnym rogu, potem **API**.
+3. Kliknij **Utwórz klucz API** (*Create API key*).
+4. Jeśli OKX zapyta o przeznaczenie klucza, wybierz **API trading** / handel przez API.
+5. **Nazwa klucza:** wpisz np. `portfolio-tracker`.
+6. **Passphrase:** wymyśl hasło do tego klucza i zapisz je. To jest Twoja **Passphrase**, OKX nie pokaże jej drugi raz.
+7. **Uprawnienia:** zaznacz tylko **Odczyt** (*Read*). **Nie** zaznaczaj *Handel* ani *Wypłata*.
+8. Pole z adresem IP zostaw puste.
+9. Kliknij **Potwierdź** i przejdź weryfikację (kod z SMS, e-maila lub aplikacji).
+10. Pojawią się **API Key** i **Secret Key**. Skopiuj oba od razu do aplikacji (zakładka **Ustawienia** → karta **OKX**) razem z Passphrase z kroku 6.
+11. Jeśli logujesz się na **my.okx.com**, zaznacz w aplikacji **Konto założone w UE (logujesz się na my.okx.com)**. Bez tego OKX odrzuci klucz.
+
+#### Interactive Brokers
+
+Potrzebujesz dwóch rzeczy: **numeru raportu (Flex Query ID)** i **tokenu Flex Web Service**. Aplikacja pobiera z IBKR raport z **poprzedniego dnia roboczego**, więc wartości IBKR nie są „na żywo”.
+
+Część A: raport
+
+1. Zaloguj się na **ibkr.com** (przycisk **Log In** → Portal).
+2. Z menu wybierz **Performance & Reports** → **Flex Queries**.
+3. W sekcji **Activity Flex Query** kliknij **+** (utwórz).
+4. **Query Name:** wpisz np. `portfolio-tracker`.
+5. W **Sections** kliknij **Open Positions**:
+   - w **Options** zaznacz **Summary**,
+   - kliknij **Select All**, żeby zaznaczyć wszystkie pola,
+   - kliknij **Save**.
+6. Kliknij **Cash Report**:
+   - zaznacz wszystkie opcje, które się pojawią,
+   - kliknij **Select All**,
+   - kliknij **Save**.
+7. W **Delivery Configuration** ustaw:
+   - **Format:** **XML**
+   - **Period:** **Last Business Day**
+8. Resztę zostaw bez zmian. Kliknij **Continue**, potem **Create**.
+9. Wrócisz do listy raportów. Obok nazwy `portfolio-tracker` jest numer, np. `1234567` (czasem po kliknięciu ikony **i**). To jest **Flex Query ID**.
+
+Część B: token
+
+1. Na tej samej stronie (**Flex Queries**) znajdź **Flex Web Service Configuration** i kliknij ikonę koła zębatego.
+2. Włącz **Flex Web Service Status**.
+3. Kliknij **Generate New Token**. Jeśli możesz wybrać ważność tokenu, wybierz najdłuższą.
+4. Skopiuj token.
+5. W aplikacji, w zakładce **Ustawienia** → karta **Interactive Brokers**, wpisz:
+   - **Token Flex Web Service:** token z kroku 4,
+   - **Flex Query ID:** sam numer z części A, krok 9.
+
+Token ma ograniczoną ważność. Gdy wygaśnie, po odświeżeniu zobaczysz **„Gotowe, ale z ostrzeżeniami”**, a pozycji z IBKR zabraknie. Wtedy wygeneruj nowy token (część B) i wklej go w to samo pole.
+
+#### Portfele krypto (MetaMask, Phantom, Ledger itp.)
+
+Aplikacja potrzebuje tylko **publicznych adresów**, tych samych, które podajesz komuś, żeby wysłał Ci krypto. **Nigdy** nie wpisuj 12/24 słów.
+
+1. W aplikacji, w zakładce **Ustawienia** → karta **Portfele krypto**, kliknij **Dodaj portfel**.
+2. **Nazwa portfela:** dowolna, np. `phantom`. Pojawi się w raporcie.
+3. W swoim portfelu kliknij **Odbierz** / **Receive**, skopiuj adres i wklej go do właściwego pola:
+   - adres zaczynający się od **0x** → **Adres Ethereum / EVM** (jeden adres obejmuje Ethereum, Base, Arbitrum, BSC, Polygon i inne sieci),
+   - adres Solany → **Adres Solana**,
+   - adres zaczynający się od **bc1** → **Bitcoin** (kilka adresów, każdy w osobnej linii).
+4. **Bitcoin na Ledgerze:** zamiast pojedynczych adresów możesz wpisać **xpub**, wtedy aplikacja znajdzie wszystkie adresy tego konta. W Ledger Live otwórz konto Bitcoin, kliknij ikonę klucza (**Edytuj konto**), potem **Zaawansowane**. Skopiuj wartość przy `xpub`.
+5. **Klucz API Zerion** (pole nad portfelami) jest potrzebny, jeśli wpisałeś adres Ethereum/EVM albo Solana. Sam Bitcoin działa bez niego. Jak zdobyć klucz:
+   1. Wejdź na **dashboard.zerion.io** i zaloguj się (e-mail, Google lub GitHub).
+   2. Na stronie głównej panelu zobaczysz swój klucz API. Skopiuj go.
+   3. Wklej go w pole **Klucz API Zerion**.
+
+#### Gotówka
+
+Dla pieniędzy, których aplikacja nie odczyta sama (np. konto w banku, Revolut):
+
+1. Karta **Gotówka** → **Dodaj walutę**.
+2. **Waluta:** trzy litery, np. `PLN`. **Kwota:** ile masz.
+3. Gdy kwota się zmieni, zmień ją tutaj i kliknij **Zapisz**.
+
+#### Metale fizyczne
+
+1. Karta **Metale fizyczne** → **Dodaj metal**.
+2. Wypełnij **Nazwa** (np. `Britannia 1oz`), **Metal**, **Waga 1 szt. (uncje)** i **Liczba sztuk**.
+3. Opcjonalnie wklej link do produktu w pole **Link do produktu na tavex.pl (opcjonalnie)**. Wtedy aplikacja liczy wartość po cenie skupu Tavex, czyli tyle, ile realnie dostałbyś przy sprzedaży. Bez linku używa ceny giełdowej.
+
+### 5. Aktualizacje
 
 Gdy wyjdzie nowa wersja, aplikacja pokaże u góry pasek **„Dostępna jest nowa wersja”**. Kliknij **Pobierz** i zainstaluj ją tak samo jak za pierwszym razem. Ustawienia i klucze zostaną zachowane.
 
@@ -86,7 +175,7 @@ Steps 4–7 are only needed the first time you open each new version.
 ### 3. First run
 
 1. Click **Go to settings**.
-2. Fill in only the services you use. Every field has a hint on where to find the value.
+2. Fill in only the services you use. Section 4 below explains how to get each value.
 3. Click **Save**, then **Refresh portfolio**.
 
 **Safety:**
@@ -94,6 +183,95 @@ Steps 4–7 are only needed the first time you open each new version.
 - **Never** type the 12/24 words of your wallet (seed phrase) anywhere. The app doesn't need them and will never ask for them.
 - Keys are stored in the system vault (Keychain on Mac, Credential Manager on Windows).
 
-### 4. Updates
+### 4. Connecting your accounts
+
+You enter everything in the app's **Settings** tab, where each service has its own card. When you're done, click **Save** at the bottom.
+
+The OKX, Interactive Brokers and Zerion websites change from time to time. If a button is named slightly differently than here, look for the closest match.
+
+#### OKX (crypto exchange)
+
+You need three things: **API Key**, **Secret Key** and **Passphrase**.
+
+1. Log in to OKX in a browser on your computer.
+   - If you log in at **my.okx.com**, your account is an EU one. Remember this for step 11.
+2. Click the profile icon in the top-right corner, then **API**.
+3. Click **Create API key**.
+4. If OKX asks what the key is for, choose **API trading**.
+5. **Key name:** type e.g. `portfolio-tracker`.
+6. **Passphrase:** make up a password for this key and write it down. This is your **Passphrase**; OKX won't show it again.
+7. **Permissions:** tick only **Read**. Do **not** tick *Trade* or *Withdraw*.
+8. Leave the IP address field empty.
+9. Click **Confirm** and complete the verification (code from SMS, email or authenticator app).
+10. You'll see the **API Key** and **Secret Key**. Copy both right away into the app (**Settings** tab → **OKX** card), together with the Passphrase from step 6.
+11. If you log in at **my.okx.com**, tick **Account opened in the EU (you log in at my.okx.com)** in the app. Without it, OKX rejects the key.
+
+#### Interactive Brokers
+
+You need two things: a **report number (Flex Query ID)** and a **Flex Web Service token**. The app downloads an IBKR report from the **last business day**, so IBKR values are not live.
+
+Part A: the report
+
+1. Log in at **ibkr.com** (**Log In** button → Portal).
+2. In the menu, choose **Performance & Reports** → **Flex Queries**.
+3. In the **Activity Flex Query** section, click **+** (create).
+4. **Query Name:** type e.g. `portfolio-tracker`.
+5. Under **Sections**, click **Open Positions**:
+   - under **Options**, tick **Summary**,
+   - click **Select All** to tick every field,
+   - click **Save**.
+6. Click **Cash Report**:
+   - tick every option shown,
+   - click **Select All**,
+   - click **Save**.
+7. Under **Delivery Configuration**, set:
+   - **Format:** **XML**
+   - **Period:** **Last Business Day**
+8. Leave everything else as it is. Click **Continue**, then **Create**.
+9. You're back at the list of reports. Next to `portfolio-tracker` there is a number, e.g. `1234567` (sometimes after clicking the **i** icon). That is the **Flex Query ID**.
+
+Part B: the token
+
+1. On the same page (**Flex Queries**), find **Flex Web Service Configuration** and click the gear icon.
+2. Turn on **Flex Web Service Status**.
+3. Click **Generate New Token**. If you can choose how long it's valid, pick the longest option.
+4. Copy the token.
+5. In the app, in the **Settings** tab → **Interactive Brokers** card, enter:
+   - **Flex Web Service token:** the token from step 4,
+   - **Flex Query ID:** just the number from part A, step 9.
+
+The token is valid for a limited time. When it expires, refreshing shows **"Done, with warnings"** and the IBKR positions are missing. Generate a new token (part B) and paste it into the same field.
+
+#### Crypto wallets (MetaMask, Phantom, Ledger etc.)
+
+The app only needs **public addresses**, the same ones you give someone so they can send you crypto. **Never** type your 12/24 words.
+
+1. In the app, in the **Settings** tab → **Crypto wallets** card, click **Add wallet**.
+2. **Wallet name:** anything, e.g. `phantom`. It shows up in the report.
+3. In your wallet, click **Receive**, copy the address and paste it into the matching field:
+   - an address starting with **0x** → **Ethereum / EVM address** (one address covers Ethereum, Base, Arbitrum, BSC, Polygon and other networks),
+   - a Solana address → **Solana address**,
+   - an address starting with **bc1** → **Bitcoin** (several addresses, one per line).
+4. **Bitcoin on a Ledger:** instead of single addresses you can enter the **xpub**, and the app will find every address of that account. In Ledger Live, open the Bitcoin account, click the wrench icon (**Edit account**), then **Advanced**. Copy the value next to `xpub`.
+5. The **Zerion API key** (the field above the wallets) is needed if you entered an Ethereum/EVM or Solana address. Bitcoin alone works without it. To get the key:
+   1. Go to **dashboard.zerion.io** and sign in (email, Google or GitHub).
+   2. Your API key is shown on the dashboard's main page. Copy it.
+   3. Paste it into the **Zerion API key** field.
+
+#### Cash
+
+For money the app can't read by itself (e.g. a bank account, Revolut):
+
+1. **Cash** card → **Add currency**.
+2. **Currency:** three letters, e.g. `PLN`. **Amount:** how much you have.
+3. When the amount changes, update it here and click **Save**.
+
+#### Physical metals
+
+1. **Physical metals** card → **Add metal**.
+2. Fill in **Name** (e.g. `Britannia 1oz`), **Metal**, **Weight per piece (oz)** and **Number of pieces**.
+3. Optionally paste the product link into **Product link on tavex.pl (optional)**. The app then values it at Tavex's buyback price, i.e. what you'd actually get when selling. Without a link it uses the exchange price.
+
+### 5. Updates
 
 When a new version is out, the app shows a **"Version … is available"** bar at the top. Click **Download** and install it the same way as the first time. Your settings and keys are kept.
