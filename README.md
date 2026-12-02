@@ -139,6 +139,14 @@ Dla pieniędzy, których aplikacja nie odczyta sama (np. konto w banku, Revolut)
 
 Gdy wyjdzie nowa wersja, aplikacja pokaże u góry pasek **„Dostępna jest nowa wersja”**. Kliknij **Pobierz** i zainstaluj ją tak samo jak za pierwszym razem. Ustawienia i klucze zostaną zachowane.
 
+**Na Macu, po każdej aktualizacji:**
+
+1. Przy pierwszym uruchomieniu nowej wersji pojawi się okno: **„Portfolio Tracker chce użyć poufnych informacji przechowywanych w … w pęku kluczy”**.
+2. Wpisz hasło do Maca i kliknij **Zawsze pozwalaj** (nie „Pozwól” i nie „Odmów”).
+3. To okno może pojawić się kilka razy, raz na każdy zapisany klucz. Za każdym razem kliknij **Zawsze pozwalaj**.
+
+Jeśli kliknąłeś **Odmów**, aplikacja pokaże ekran **„Brak dostępu do zapisanych kluczy”**. Kliknij tam **Spróbuj ponownie** i wybierz **Zawsze pozwalaj**.
+
 ---
 
 ## English
@@ -275,3 +283,11 @@ For money the app can't read by itself (e.g. a bank account, Revolut):
 ### 5. Updates
 
 When a new version is out, the app shows a **"Version … is available"** bar at the top. Click **Download** and install it the same way as the first time. Your settings and keys are kept.
+
+**On a Mac, after every update:**
+
+1. The first time you open the new version, a window appears: **"Portfolio Tracker wants to use your confidential information stored in … in your keychain"**.
+2. Enter your Mac password and click **Always Allow** (not "Allow" and not "Deny").
+3. This window may appear several times, once per saved key. Click **Always Allow** each time.
+
+If you clicked **Deny**, the app shows a **"No access to your saved keys"** screen. Click **Try again** there and choose **Always Allow**.
