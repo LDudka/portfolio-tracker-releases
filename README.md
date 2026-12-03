@@ -7,7 +7,7 @@
 ## Polski
 
 Portfolio Tracker pokazuje w jednym miejscu wartość Twoich kont: giełd kryptowalut, brokera, portfeli krypto, gotówki i metali.
-Wszystkie dane zostają na Twoim komputerze. Aplikacja tylko **odczytuje** salda — nie może niczego kupić, sprzedać ani wypłacić.
+Wszystkie dane zostają na Twoim komputerze. Aplikacja tylko **odczytuje** salda. Nie może niczego kupić, sprzedać ani wypłacić.
 
 ### 1. Pobierz
 
@@ -21,7 +21,7 @@ Wszystkie dane zostają na Twoim komputerze. Aplikacja tylko **odczytuje** salda
 1. Otwórz pobrany plik **Portfolio-Tracker-macOS.dmg** (dwuklik w folderze *Pobrane*).
 2. W oknie, które się pojawi, przeciągnij ikonę **Portfolio Tracker** na folder **Applications**.
 3. Zamknij to okno. Otwórz folder **Aplikacje** i kliknij dwukrotnie **Portfolio Tracker**.
-4. Pojawi się komunikat, że macOS nie może sprawdzić aplikacji. To normalne — aplikacja nie jest kupiona w App Store. Kliknij **Gotowe** (nie „Przenieś do kosza”).
+4. Pojawi się komunikat, że macOS nie może sprawdzić aplikacji. To normalne, bo aplikacja nie pochodzi z App Store. Kliknij **Gotowe** (nie „Przenieś do kosza”).
 5. Otwórz **Ustawienia systemowe** → **Prywatność i ochrona**.
 6. Przewiń w dół do sekcji **Ochrona**. Zobaczysz napis o zablokowaniu „Portfolio Tracker”. Kliknij **Otwórz mimo to**.
 7. Podaj hasło do Maca i kliknij jeszcze raz **Otwórz mimo to**.
@@ -31,14 +31,14 @@ Kroki 4–7 robisz tylko przy pierwszym uruchomieniu każdej nowej wersji.
 ### 2. Zainstaluj na Windowsie
 
 1. Kliknij dwukrotnie pobrany plik **Portfolio-Tracker-Windows-Setup.exe**.
-2. Jeśli pojawi się niebieskie okno **„System Windows ochronił ten komputer”**: kliknij **Więcej informacji**, a potem **Uruchom mimo to**. To normalne — aplikacja nie ma płatnego certyfikatu Microsoftu.
+2. Jeśli pojawi się niebieskie okno **„System Windows ochronił ten komputer”**: kliknij **Więcej informacji**, a potem **Uruchom mimo to**. To normalne, bo aplikacja nie ma płatnego certyfikatu Microsoftu.
 3. Wybierz język i klikaj **Dalej**, potem **Zainstaluj**, na końcu **Zakończ**.
 4. Aplikację znajdziesz w menu **Start** pod nazwą **Portfolio Tracker**.
 
 ### 3. Pierwsze uruchomienie
 
 1. Kliknij **Przejdź do ustawień**.
-2. Wypełnij tylko te usługi, z których korzystasz. Jak zdobyć każdą wartość, opisuje punkt 4 poniżej.
+2. Uzupełnij dane tylko tych usług, z których korzystasz. Skąd je wziąć, opisuje punkt 4 poniżej.
 3. Kliknij **Zapisz**, potem **Odśwież portfel**.
 
 **Bezpieczeństwo:**
@@ -62,7 +62,7 @@ Potrzebujesz trzech rzeczy: **API Key**, **Secret Key** i **Passphrase**.
 3. Kliknij **Utwórz klucz API** (*Create API key*).
 4. Jeśli OKX zapyta o przeznaczenie klucza, wybierz **API trading** / handel przez API.
 5. **Nazwa klucza:** wpisz np. `portfolio-tracker`.
-6. **Passphrase:** wymyśl hasło do tego klucza i zapisz je. To jest Twoja **Passphrase**, OKX nie pokaże jej drugi raz.
+6. **Passphrase:** wymyśl hasło do tego klucza i zapisz je. To Twoja **Passphrase**. OKX nie pokaże jej drugi raz.
 7. **Uprawnienia:** zaznacz tylko **Odczyt** (*Read*). **Nie** zaznaczaj *Handel* ani *Wypłata*.
 8. Pole z adresem IP zostaw puste.
 9. Kliknij **Potwierdź** i przejdź weryfikację (kod z SMS, e-maila lub aplikacji).
@@ -84,26 +84,30 @@ Część A: raport
    - kliknij **Select All**, żeby zaznaczyć wszystkie pola,
    - kliknij **Save**.
 6. Kliknij **Cash Report**:
-   - zaznacz wszystkie opcje, które się pojawią,
+   - w **Options** niczego nie zaznaczaj,
    - kliknij **Select All**,
    - kliknij **Save**.
 7. W **Delivery Configuration** ustaw:
    - **Format:** **XML**
    - **Period:** **Last Business Day**
-8. Resztę zostaw bez zmian. Kliknij **Continue**, potem **Create**.
-9. Wrócisz do listy raportów. Obok nazwy `portfolio-tracker` jest numer, np. `1234567` (czasem po kliknięciu ikony **i**). To jest **Flex Query ID**.
+8. Resztę zostaw bez zmian. W **General Configuration** pole **Date Format** musi mieć wartość `yyyyMMdd` (to ustawienie domyślne). Kliknij **Continue**, potem **Create**.
+9. Wrócisz do listy raportów. Kliknij swój raport `portfolio-tracker`: u góry, w **Activity Flex Query Details**, zobaczysz **Query ID**, np. `1234567`. To jest **Flex Query ID**.
 
 Część B: token
 
-1. Na tej samej stronie (**Flex Queries**) znajdź **Flex Web Service Configuration** i kliknij ikonę koła zębatego.
-2. Włącz **Flex Web Service Status**.
-3. Kliknij **Generate New Token**. Jeśli możesz wybrać ważność tokenu, wybierz najdłuższą.
+1. Na tej samej stronie (**Flex Queries**) znajdź **Flex Web Service Configuration** i kliknij ikonę koła zębatego. Otworzy się strona **Configure Flex Web Service**.
+2. Zaznacz pole **Flex Web Service Status**.
+3. Kliknij **Generate New Token** (niebieski przycisk na dole) i wybierz ważność tokenu:
+   - **rok (zalecane)**: bezpieczniej, bo token sam wygaśnie. Raz w roku trzeba wygenerować nowy i wkleić go w aplikacji;
+   - **bez wygasania**: wygodniej, bo IBKR nie zniknie nagle z aplikacji. Jeśli jednak token wycieknie, ktoś może podglądać Twoje pozycje, dopóki nie wygenerujesz nowego (stary wtedy przestaje działać).
+
+   Token pozwala tylko czytać raporty. Nie da się nim handlować ani wypłacać pieniędzy.
 4. Skopiuj token.
 5. W aplikacji, w zakładce **Ustawienia** → karta **Interactive Brokers**, wpisz:
    - **Token Flex Web Service:** token z kroku 4,
    - **Flex Query ID:** sam numer z części A, krok 9.
 
-Token ma ograniczoną ważność. Gdy wygaśnie, po odświeżeniu zobaczysz **„Gotowe, ale z ostrzeżeniami”**, a pozycji z IBKR zabraknie. Wtedy wygeneruj nowy token (część B) i wklej go w to samo pole.
+Datę wygaśnięcia tokenu rocznego zobaczysz na stronie **Configure Flex Web Service**, w polu **Activation Period**. Gdy token wygaśnie, po odświeżeniu zobaczysz **„Gotowe, ale z ostrzeżeniami”**, a pozycji z IBKR zabraknie. Wtedy wygeneruj nowy token (część B) i wklej go w to samo pole.
 
 #### Portfele krypto (MetaMask, Phantom, Ledger itp.)
 
@@ -115,7 +119,7 @@ Aplikacja potrzebuje tylko **publicznych adresów**, tych samych, które podajes
    - adres zaczynający się od **0x** → **Adres Ethereum / EVM** (jeden adres obejmuje Ethereum, Base, Arbitrum, BSC, Polygon i inne sieci),
    - adres Solany → **Adres Solana**,
    - adres zaczynający się od **bc1** → **Bitcoin** (kilka adresów, każdy w osobnej linii).
-4. **Bitcoin na Ledgerze:** zamiast pojedynczych adresów możesz wpisać **xpub**, wtedy aplikacja znajdzie wszystkie adresy tego konta. W Ledger Live otwórz konto Bitcoin, kliknij ikonę klucza (**Edytuj konto**), potem **Zaawansowane**. Skopiuj wartość przy `xpub`.
+4. **Bitcoin na Ledgerze:** zamiast pojedynczych adresów możesz wpisać **xpub**. Wtedy aplikacja znajdzie wszystkie adresy tego konta. W Ledger Live otwórz konto Bitcoin, kliknij ikonę klucza (**Edytuj konto**), potem **Zaawansowane**. Skopiuj wartość przy `xpub`.
 5. **Klucz API Zerion** (pole nad portfelami) jest potrzebny, jeśli wpisałeś adres Ethereum/EVM albo Solana. Sam Bitcoin działa bez niego. Jak zdobyć klucz:
    1. Wejdź na **dashboard.zerion.io** i zaloguj się (e-mail, Google lub GitHub).
    2. Na stronie głównej panelu zobaczysz swój klucz API. Skopiuj go.
@@ -133,7 +137,7 @@ Dla pieniędzy, których aplikacja nie odczyta sama (np. konto w banku, Revolut)
 
 1. Karta **Metale fizyczne** → **Dodaj metal**.
 2. Wypełnij **Nazwa** (np. `Britannia 1oz`), **Metal**, **Waga 1 szt. (uncje)** i **Liczba sztuk**.
-3. Opcjonalnie wklej link do produktu w pole **Link do produktu na tavex.pl (opcjonalnie)**. Wtedy aplikacja liczy wartość po cenie skupu Tavex, czyli tyle, ile realnie dostałbyś przy sprzedaży. Bez linku używa ceny giełdowej.
+3. Jeśli chcesz, wklej link do produktu w pole **Link do produktu na tavex.pl (opcjonalnie)**. Wtedy aplikacja liczy wartość po cenie skupu Tavex, czyli tyle, ile realnie dostałbyś przy sprzedaży. Bez linku używa ceny giełdowej.
 
 ### 5. Aktualizacje
 
@@ -152,7 +156,7 @@ Jeśli kliknąłeś **Odmów**, aplikacja pokaże ekran **„Brak dostępu do za
 ## English
 
 Portfolio Tracker shows the value of all your accounts in one place: crypto exchanges, broker, crypto wallets, cash and metals.
-All data stays on your computer. The app only **reads** balances — it cannot buy, sell or withdraw anything.
+All data stays on your computer. The app only **reads** balances. It cannot buy, sell or withdraw anything.
 
 ### 1. Download
 
@@ -166,7 +170,7 @@ All data stays on your computer. The app only **reads** balances — it cannot b
 1. Open the downloaded **Portfolio-Tracker-macOS.dmg** (double-click it in *Downloads*).
 2. In the window that opens, drag the **Portfolio Tracker** icon onto the **Applications** folder.
 3. Close that window. Open the **Applications** folder and double-click **Portfolio Tracker**.
-4. macOS says it can't verify the app. This is expected — the app isn't from the App Store. Click **Done** (not "Move to Trash").
+4. macOS says it can't verify the app. This is expected, because the app isn't from the App Store. Click **Done** (not "Move to Trash").
 5. Open **System Settings** → **Privacy & Security**.
 6. Scroll down to **Security**. You'll see a note that "Portfolio Tracker" was blocked. Click **Open Anyway**.
 7. Enter your Mac password and click **Open Anyway** once more.
@@ -176,7 +180,7 @@ Steps 4–7 are only needed the first time you open each new version.
 ### 2. Install on Windows
 
 1. Double-click the downloaded **Portfolio-Tracker-Windows-Setup.exe**.
-2. If a blue **"Windows protected your PC"** window appears: click **More info**, then **Run anyway**. This is expected — the app has no paid Microsoft certificate.
+2. If a blue **"Windows protected your PC"** window appears: click **More info**, then **Run anyway**. This is expected, because the app has no paid Microsoft certificate.
 3. Pick a language and click **Next**, then **Install**, then **Finish**.
 4. You'll find the app in the **Start** menu as **Portfolio Tracker**.
 
@@ -229,26 +233,30 @@ Part A: the report
    - click **Select All** to tick every field,
    - click **Save**.
 6. Click **Cash Report**:
-   - tick every option shown,
+   - under **Options**, leave everything unticked,
    - click **Select All**,
    - click **Save**.
 7. Under **Delivery Configuration**, set:
    - **Format:** **XML**
    - **Period:** **Last Business Day**
-8. Leave everything else as it is. Click **Continue**, then **Create**.
-9. You're back at the list of reports. Next to `portfolio-tracker` there is a number, e.g. `1234567` (sometimes after clicking the **i** icon). That is the **Flex Query ID**.
+8. Leave everything else as it is. Under **General Configuration**, **Date Format** must stay `yyyyMMdd` (the default). Click **Continue**, then **Create**.
+9. You're back at the list of reports. Click your `portfolio-tracker` report: at the top, under **Activity Flex Query Details**, you'll see **Query ID**, e.g. `1234567`. That is the **Flex Query ID**.
 
 Part B: the token
 
-1. On the same page (**Flex Queries**), find **Flex Web Service Configuration** and click the gear icon.
-2. Turn on **Flex Web Service Status**.
-3. Click **Generate New Token**. If you can choose how long it's valid, pick the longest option.
+1. On the same page (**Flex Queries**), find **Flex Web Service Configuration** and click the gear icon. The **Configure Flex Web Service** page opens.
+2. Tick **Flex Web Service Status**.
+3. Click **Generate New Token** (the blue button at the bottom) and choose how long the token is valid:
+   - **one year (recommended)**: safer, because the token expires on its own. Once a year you'll need to generate a new one and paste it into the app;
+   - **never expires**: more convenient, because IBKR won't suddenly drop out of the app. But if the token leaks, someone could view your positions until you generate a new one (the old one then stops working).
+
+   The token can only read reports. It can't be used to trade or withdraw money.
 4. Copy the token.
 5. In the app, in the **Settings** tab → **Interactive Brokers** card, enter:
    - **Flex Web Service token:** the token from step 4,
    - **Flex Query ID:** just the number from part A, step 9.
 
-The token is valid for a limited time. When it expires, refreshing shows **"Done, with warnings"** and the IBKR positions are missing. Generate a new token (part B) and paste it into the same field.
+You'll find a one-year token's expiry date on the **Configure Flex Web Service** page, under **Activation Period**. When it expires, refreshing shows **"Done, with warnings"** and the IBKR positions are missing. Generate a new token (part B) and paste it into the same field.
 
 #### Crypto wallets (MetaMask, Phantom, Ledger etc.)
 
